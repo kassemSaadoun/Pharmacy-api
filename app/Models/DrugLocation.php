@@ -1,0 +1,13 @@
+<?php
+namespace App\Models;
+use Illuminate\Database\Eloquent\Model;
+
+class DrugLocation extends Model {
+    protected $fillable = ['name','description'];
+    public function medicines() {
+        return $this->hasMany(Medicine::class);
+    }
+    public function batches() {
+        return $this->hasMany(Batch::class);
+    }
+}
